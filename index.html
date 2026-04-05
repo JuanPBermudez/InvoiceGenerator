@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Generator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-left"></div>
+      <div class="ambient ambient-right"></div>
+
+      <header class="hero">
+        <div class="hero-copy-wrap">
+          <p class="eyebrow">Business Tool</p>
+          <h1>Invoice Generator</h1>
+          <p class="hero-copy">
+            Build a polished invoice with your business details, customer
+            information, dynamic line items, totals, notes, and your logo.
+          </p>
+
+          <div class="feature-strip">
+            <span class="feature-pill">Live Preview</span>
+            <span class="feature-pill">Logo Upload</span>
+            <span class="feature-pill">Direct PDF Export</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-top">
+            <p class="hero-card-label">Built For</p>
+            <strong>Freelancers, agencies, and small businesses</strong>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-value">All-in-one</span>
+              <span class="hero-stat-label">Business + client info</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">Responsive</span>
+              <span class="hero-stat-label">Desktop to mobile</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button id="downloadPdf" class="button button-primary" type="button">
+              Download PDF
+            </button>
+            <button id="resetInvoice" class="button button-secondary" type="button">
+              New Invoice
+            </button>
+          </div>
+        </aside>
+      </header>
+
+      <main class="workspace">
+        <section class="panel editor-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Invoice Details</h2>
+              <p>Everything here updates the preview instantly.</p>
+            </div>
+            <span class="panel-badge">Auto-calculating totals</span>
+          </div>
+
+          <div class="editor-meta-strip">
+            <span class="editor-meta-pill">6 guided sections</span>
+            <span class="editor-meta-pill">Live synced preview</span>
+            <span class="editor-meta-pill">Ready for PDF export</span>
+          </div>
+
+          <form id="invoiceForm" class="invoice-form">
+            <div class="form-block">
+              <div class="block-title-row">
+                <h3>Branding</h3>
+                <span class="block-note">Optional logo</span>
+              </div>
+
+              <div class="brand-uploader">
+                <div class="brand-mark">
+                  <img
+                    id="logoThumb"
+                    class="brand-mark-image hidden"
+                    alt="Uploaded logo thumbnail"
+                  />
+                  <div id="logoPlaceholder" class="brand-mark-placeholder">
+                    Your<br />Logo
+                  </div>
+                </div>
+
+                <div class="brand-actions">
+                  <div class="logo-controls">
+                    <label class="logo-upload" for="logoInput">
+                      <span>Upload Logo</span>
+                      <input id="logoInput" type="file" accept="image/*" />
+                    </label>
+                    <button
+                      id="removeLogo"
+                      class="button button-ghost"
+                      type="button"
+                    >
+                      Remove Logo
+                    </button>
+                  </div>
+
+                  <div id="logoStatus" class="logo-status">No logo uploaded yet.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <div class="block-title-row">
+                <h3>From</h3>
+                <span class="block-note">Your business</span>
+              </div>
+
+              <div class="field-grid">
+                <label>
+                  <span>Invoice Title</span>
+                  <input id="invoiceTitle" name="invoiceTitle" value="Invoice" />
+                </label>
+                <label>
+                  <span>Company Name</span>
+                  <input id="companyName" name="companyName" placeholder="Bright Studio LLC" />
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input id="companyEmail" name="companyEmail" type="email" placeholder="hello@company.com" />
+                </label>
+                <label>
+                  <span>Phone</span>
+                  <input id="companyPhone" name="companyPhone" placeholder="+1 (555) 123-4567" />
+                </label>
+                <label>
+                  <span>Website</span>
+                  <input id="companyWebsite" name="companyWebsite" placeholder="www.company.com" />
+                </label>
+                <label>
+                  <span>Tax ID</span>
+                  <input id="companyTaxId" name="companyTaxId" placeholder="98-7654321" />
+                </label>
+                <label class="field-span-full">
+                  <span>Address</span>
+                  <textarea
+                    id="companyAddress"
+                    name="companyAddress"
+                    rows="3"
+                    placeholder="100 Main Street&#10;Los Angeles, CA 90012&#10;United States"
+                  ></textarea>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <div class="block-title-row">
+                <h3>Bill To</h3>
+                <span class="block-note">Client details</span>
+              </div>
+
+              <div class="field-grid">
+                <label>
+                  <span>Client Name</span>
+                  <input id="clientName" name="clientName" placeholder="Jordan Lee" />
+                </label>
+                <label>
+                  <span>Client Company</span>
+                  <input id="clientCompany" name="clientCompany" placeholder="North Peak Co." />
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input id="clientEmail" name="clientEmail" type="email" placeholder="jordan@northpeak.com" />
+                </label>
+                <label>
+                  <span>Phone</span>
+                  <input id="clientPhone" name="clientPhone" placeholder="+1 (555) 987-6543" />
+                </label>
+                <label class="field-span-full">
+                  <span>Address</span>
+                  <textarea
+                    id="clientAddress"
+                    name="clientAddress"
+                    rows="3"
+                    placeholder="500 Market Street&#10;San Francisco, CA 94105&#10;United States"
+                  ></textarea>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <div class="block-title-row">
+                <h3>Invoice Meta</h3>
+                <span class="block-note">Dates and settings</span>
+              </div>
+
+              <div class="field-grid">
+                <label>
+                  <span>Invoice Number</span>
+                  <input id="invoiceNumber" name="invoiceNumber" value="INV-1001" />
+                </label>
+                <label>
+                  <span>PO Number</span>
+                  <input id="poNumber" name="poNumber" placeholder="PO-2048" />
+                </label>
+                <label>
+                  <span>Issue Date</span>
+                  <input id="issueDate" name="issueDate" type="date" />
+                </label>
+                <label>
+                  <span>Due Date</span>
+                  <input id="dueDate" name="dueDate" type="date" />
+                </label>
+                <label>
+                  <span>Currency</span>
+                  <select id="currency" name="currency">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="CAD">CAD</option>
+                    <option value="MXN">MXN</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Payment Terms</span>
+                  <input id="paymentTerms" name="paymentTerms" value="Due on receipt" />
+                </label>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <div class="block-title-row">
+                <h3>Line Items</h3>
+                <button id="addItem" class="button button-ghost" type="button">
+                  Add Item
+                </button>
+              </div>
+
+              <div class="line-items-wrapper">
+                <table class="editor-table">
+                  <thead>
+                    <tr>
+                      <th>Description</th>
+                      <th>Qty</th>
+                      <th>Rate</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="lineItemsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <div class="block-title-row">
+                <h3>Totals</h3>
+                <span class="block-note">Optional adjustments</span>
+              </div>
+
+              <div class="field-grid">
+                <label>
+                  <span>Tax (%)</span>
+                  <input id="taxRate" name="taxRate" type="number" min="0" step="0.01" value="0" />
+                </label>
+                <label>
+                  <span>Shipping</span>
+                  <input id="shipping" name="shipping" type="number" min="0" step="0.01" value="0" />
+                </label>
+                <label>
+                  <span>Discount</span>
+                  <input id="discount" name="discount" type="number" min="0" step="0.01" value="0" />
+                </label>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <div class="block-title-row">
+                <h3>Notes</h3>
+                <span class="block-note">Footer content</span>
+              </div>
+
+              <div class="field-grid">
+                <label class="field-span-full">
+                  <span>Notes</span>
+                  <textarea
+                    id="notes"
+                    name="notes"
+                    rows="4"
+                    placeholder="Thank you for your business."
+                  ></textarea>
+                </label>
+                <label class="field-span-full">
+                  <span>Payment Instructions</span>
+                  <textarea
+                    id="paymentInstructions"
+                    name="paymentInstructions"
+                    rows="4"
+                    placeholder="Bank: Horizon Credit Union&#10;Account: 123456789&#10;Routing: 021000021"
+                  ></textarea>
+                </label>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="panel-heading preview-heading">
+            <div>
+              <h2>Live Preview</h2>
+              <p>Ready to export as a downloadable PDF.</p>
+            </div>
+            <span class="panel-badge">US Letter</span>
+          </div>
+
+          <article id="invoicePreview" class="invoice-preview">
+            <div class="invoice-top">
+              <div class="brand-stack">
+                <img id="previewLogo" class="preview-logo hidden" alt="Company logo" />
+                <div>
+                  <p id="previewInvoiceTitle" class="invoice-kicker">Invoice</p>
+                  <h3 id="previewCompanyName">Your Company</h3>
+                  <p id="previewCompanySubline" class="company-subline">
+                    Add your business contact details.
+                  </p>
+                </div>
+              </div>
+
+              <div class="meta-card">
+                <div class="meta-row">
+                  <span>Invoice #</span>
+                  <strong id="previewInvoiceNumber">INV-1001</strong>
+                </div>
+                <div class="meta-row">
+                  <span>Issue Date</span>
+                  <strong id="previewIssueDate">Not set</strong>
+                </div>
+                <div class="meta-row">
+                  <span>Due Date</span>
+                  <strong id="previewDueDate">Not set</strong>
+                </div>
+                <div class="meta-row">
+                  <span>PO Number</span>
+                  <strong id="previewPoNumber">Not set</strong>
+                </div>
+                <div class="meta-row">
+                  <span>Terms</span>
+                  <strong id="previewPaymentTerms">Due on receipt</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="invoice-contact-grid">
+              <section>
+                <p class="section-label">From</p>
+                <h4 id="previewFromName">Your Company</h4>
+                <div id="previewFromDetails" class="rich-text muted">
+                  Add your business information.
+                </div>
+              </section>
+
+              <section>
+                <p class="section-label">Bill To</p>
+                <h4 id="previewClientName">Client Name</h4>
+                <div id="previewClientDetails" class="rich-text muted">
+                  Add client information.
+                </div>
+              </section>
+            </div>
+
+            <section class="invoice-table-section">
+              <table class="preview-table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th>Qty</th>
+                    <th>Rate</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="previewItemsBody"></tbody>
+              </table>
+            </section>
+
+            <div class="invoice-bottom">
+              <div class="supporting-notes">
+                <section>
+                  <p class="section-label">Notes</p>
+                  <div id="previewNotes" class="rich-text muted">
+                    Add invoice notes.
+                  </div>
+                </section>
+                <section>
+                  <p class="section-label">Payment Instructions</p>
+                  <div id="previewPaymentInstructions" class="rich-text muted">
+                    Add payment instructions.
+                  </div>
+                </section>
+              </div>
+
+              <section class="totals-card">
+                <div class="total-row">
+                  <span>Subtotal</span>
+                  <strong id="previewSubtotal">$0.00</strong>
+                </div>
+                <div class="total-row">
+                  <span>Tax</span>
+                  <strong id="previewTax">$0.00</strong>
+                </div>
+                <div class="total-row">
+                  <span>Shipping</span>
+                  <strong id="previewShipping">$0.00</strong>
+                </div>
+                <div class="total-row">
+                  <span>Discount</span>
+                  <strong id="previewDiscount">-$0.00</strong>
+                </div>
+                <div class="total-row grand-total">
+                  <span>Total</span>
+                  <strong id="previewTotal">$0.00</strong>
+                </div>
+              </section>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
